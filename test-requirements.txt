@@ -1,5 +1,3 @@
 codecov
 coverage
-codeclimate-test-reporter
-mock
-nose
+pytest

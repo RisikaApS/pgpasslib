@@ -1,4 +1,4 @@
-""":py:meth:`pgpasslib.getpass` will attempt to return the password for the
+r""":py:meth:`pgpasslib.getpass` will attempt to return the password for the
 specified host, port, database name, and username from the PostgreSQL Password
 file.
 
@@ -23,17 +23,11 @@ import os
 from os import path
 import re
 import stat
-import sys
 import platform
 
 __version__ = '1.1.0'
 
 LOGGER = logging.getLogger(__name__)
-
-PYTHON3 = True if sys.version_info > (3, 0, 0) else False
-
-if PYTHON3:  # pragma: no cover
-    unicode = bytes
 
 DEFAULT_HOST = 'localhost'
 DEFAULT_PORT = 5432
@@ -183,7 +177,7 @@ class _Entry(object):
         """Ensures that the value passed in is a string, raising an exception
         if not.
 
-        Per the spec, all instances of ``\:`` are replaced with ``:``.
+        Per the spec, all instances of ``\\:`` are replaced with ``:``.
 
         :param str name: The attribute name
         :param str value: The attribute value
@@ -191,9 +185,9 @@ class _Entry(object):
         :raises: InvalidEntry
 
         """
-        if not isinstance(value, (bytes, str, unicode)):
+        if not isinstance(value, (bytes, str)):
             raise InvalidEntry(name, value)
-        return value.replace('\:', ':')
+        return value.replace('\\:', ':')
 
 
 def _file_path():

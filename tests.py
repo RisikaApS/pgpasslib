@@ -2,20 +2,17 @@
 Tests for pgpasslib
 
 """
-import mock
 import os
 from os import path
 import stat
 import tempfile
-try:
-    import unittest2 as unittest
-except ImportError:
-    import unittest
+import unittest
+from unittest import mock
 
 import pgpasslib
 
 
-MOCK_CONTENT = """\
+MOCK_CONTENT = r"""\
 # This is a test entry
 localhost:5432:*:kermit:
 

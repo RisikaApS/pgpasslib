@@ -1,24 +1,19 @@
 language: python
 python:
-    - 2.6
-    - 2.7
-    - pypy
-    - 3.3
-    - 3.4
-    - 3.5
+    - 3.11
+    - 3.12
+    - 3.13
 install:
-    - if [[ $TRAVIS_PYTHON_VERSION == '2.6' ]]; then pip install unittest2; fi
     - "pip install -r test-requirements.txt"
-script: nosetests --with-coverage --cover-package=pgpasslib
+script: coverage run --source=pgpasslib -m pytest tests.py
 after_success:
   - codecov
-  - CODECLIMATE_REPO_TOKEN=e6d7066a48167930bd0b35e039de9fbe6c04643135f0df7cbe67cd3b89560d9f codeclimate-test-reporter
 deploy:
   distributions: sdist bdist_wheel
   provider: pypi
   user: crad
   on:
-    python: 2.7
+    python: 3.11
     tags: true
     all_branches: true
   password:
