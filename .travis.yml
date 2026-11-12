@@ -1,8 +1,9 @@
 language: python
 python:
-    - 3.11
-    - 3.12
-    - 3.13
+    - "3.11"
+    - "3.12"
+    - "3.13"
+    - "3.14"
 install:
     - "pip install -r test-requirements.txt"
 script: coverage run --source=pgpasslib -m pytest tests.py
@@ -13,7 +14,7 @@ deploy:
   provider: pypi
   user: crad
   on:
-    python: 3.11
+    python: "3.11"
     tags: true
     all_branches: true
   password:
